@@ -50,12 +50,15 @@
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:calc(var(--hd) + var(--sat) + 8px);-webkit-text-size-adjust:100%;text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.6 Archivo,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent}
-h1,h2,h3,h4{font-stretch:125%;font-weight:500;line-height:1.08;letter-spacing:-.01em;margin:0;overflow-wrap:break-word}
-h2{font-size:clamp(30px,8.4vw,52px)}
+h1,h2,h3,h4{font-stretch:125%;font-weight:500;line-height:1.1;letter-spacing:-.01em;margin:0;overflow-wrap:break-word;text-wrap:balance}
+h1,h2{font-weight:600;letter-spacing:-.02em}
+h2{font-size:clamp(28px,7.4vw,50px);line-height:1.06}
+p{text-wrap:pretty}
 p{margin:0}a{color:inherit}img{display:block;max-width:100%;height:auto}
 button,a,input,select,textarea{touch-action:manipulation}
 .wrap{max-width:var(--max);margin-inline:auto;padding-inline:var(--pad)}
-.label{display:block;font-size:14px;color:var(--ti);margin-bottom:14px}
+.label{display:flex;align-items:center;gap:12px;font-size:13.5px;line-height:1.2;color:var(--ti);margin-bottom:16px}
+.label::before{content:"";width:22px;height:1px;background:currentColor;opacity:.7}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 24px;border-radius:2px;font:500 16px/1.1 Archivo,sans-serif;font-stretch:110%;text-decoration:none;text-align:center;cursor:pointer;border:1px solid transparent;background:transparent;color:var(--ink);transition:background .3s var(--ease),color .3s var(--ease),border-color .3s var(--ease),transform .2s var(--ease)}
 .btn:active{transform:scale(.98)}
 .btn-solid{background:var(--ink);color:#0b0b0c}
@@ -81,6 +84,10 @@ button,a,input,select,textarea{touch-action:manipulation}
 .hd .bar-in{display:flex;align-items:center;justify-content:space-between;height:var(--hd);max-width:none}
 .logo{display:flex;align-items:center;min-height:44px}
 .logo img{height:38px;width:auto}
+.hd-act{display:flex;align-items:center;gap:4px}
+.hd-wa{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.28);color:var(--ink);transition:border-color .3s,background .3s}
+.hd-wa svg{width:20px;height:20px}
+.open .hd-wa{opacity:0;pointer-events:none}
 .menu-btn{width:48px;height:48px;margin-right:-10px;background:none;border:0;color:var(--ink);cursor:pointer;padding:0;position:relative}
 .menu-btn span{position:absolute;left:12px;right:12px;height:1.5px;background:currentColor;transition:transform .4s var(--ease),top .4s var(--ease)}
 .menu-btn span:first-child{top:19px}.menu-btn span:last-child{top:28px}
@@ -95,9 +102,9 @@ button,a,input,select,textarea{touch-action:manipulation}
 .nav .meta{margin-top:auto;padding-top:32px;font-size:14px;color:var(--mute);line-height:1.7}
 .nav .meta a{color:var(--ink)}
 @media(min-width:960px){
- .menu-btn{display:none}
+ .menu-btn,.hd-act{display:none}
  .logo img{height:42px}
- .nav{position:static;height:auto;overflow:visible;flex-direction:row;align-items:center;gap:18px;padding:0;background:none;opacity:1;visibility:visible;transform:none}
+ .nav{position:static;height:auto;overflow:visible;flex-direction:row;align-items:center;gap:10px;padding:0;background:none;opacity:1;visibility:visible;transform:none}
  .nav>a:not(.btn){min-height:44px;min-width:44px;justify-content:center;padding:0 8px;font-size:14.5px;font-stretch:100%;border:0;color:rgba(243,243,241,.82);transition:color .3s}
  .nav>a:not(.btn)::after,.nav .quick,.nav .meta{display:none}
  .nav>a:not(.btn):hover{color:var(--ink)}
@@ -111,6 +118,7 @@ button,a,input,select,textarea{touch-action:manipulation}
    <a href="#about">About</a>
    <a href="#services">Services</a>
    <a href="#work">Our work</a>
+   <a href="#reviews">Reviews</a>
    <a href="#visit">Visit</a>
    <a class="btn btn-solid" href="#book">Book a detail</a>
    <div class="quick">
@@ -119,7 +127,10 @@ button,a,input,select,textarea{touch-action:manipulation}
    </div>
    <p class="meta">166A Main Road, Sea Point<br>Mon–Fri 08:00–17:00 · Sat 08:00–14:00<br><a href="https://www.instagram.com/autofinish.co/" target="_blank" rel="noopener">Instagram @autofinish.co</a></p>
   </nav>
+  <div class="hd-act">
+  <a class="hd-wa" href="https://wa.me/27713140002?text=Hi%20Auto%20Finish%2C%20I%27d%20like%20to%20book%20a%20detail." target="_blank" rel="noopener" aria-label="WhatsApp Auto Finish"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1 2.7c.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.6-.3Z"/></svg></a>
   <button class="menu-btn" id="menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="nav"><span></span><span></span></button>
+  </div>
  </div>
 </header>
 
@@ -134,7 +145,7 @@ button,a,input,select,textarea{touch-action:manipulation}
 @keyframes settle{to{transform:scale(1)}}
 @keyframes sweep{to{transform:translateX(70%)}}
 .hero-text{position:relative;z-index:3;margin-top:-72px;padding:0 var(--pad) 48px}
-.hero h1{font-size:clamp(34px,10.6vw,76px);line-height:1.02}
+.hero h1{font-size:clamp(34px,10.2vw,76px);line-height:1.02}
 .hero .lede{margin-top:16px;color:var(--mute);font-size:16px;max-width:30em}
 .hero .ctas{display:grid;gap:10px;margin-top:28px}
 .facts{display:grid;grid-template-columns:1fr 1fr;margin-top:28px;border-top:1px solid var(--line)}
@@ -182,7 +193,10 @@ button,a,input,select,textarea{touch-action:manipulation}
 .about p.big{font-size:19px;line-height:1.5;margin-top:20px}
 .about p{color:var(--mute);margin-top:16px;max-width:34em}
 .about p.big{color:var(--ink)}
-.todo{margin-top:24px;padding:16px 18px;border:1px dashed rgba(196,200,206,.35);color:var(--ti)!important;font-size:14.5px}
+.story{margin-top:32px;padding-top:20px;border-top:1px solid var(--line);max-width:34em}
+.story span{display:block;font-size:13.5px;color:var(--ti);margin-bottom:6px}
+.about .story p{margin:0;font-size:15.5px;color:var(--mute)}
+.story a{display:inline-block;white-space:nowrap;padding:13px 0;margin:-13px 0;color:var(--ink);text-underline-offset:4px;text-decoration-color:rgba(255,255,255,.35)}
 .about figure{margin:0 calc(var(--pad) * -1)}
 .about .frame{overflow:hidden}
 .about figure img{width:100%;aspect-ratio:5/4;object-fit:cover;object-position:35% 50%}
@@ -201,7 +215,11 @@ button,a,input,select,textarea{touch-action:manipulation}
    <h2 id="about-title" class="rv">A detailing studio, not a car wash.</h2>
    <p class="big rv">Auto Finish Detailing works from 166A Main Road in Sea Point, open six days a week.</p>
    <p class="rv">Every car starts with a contactless snow foam pre-wash before anything touches the paint. Where the finish needs it, the paint is machine polished, then sealed with ceramic and graphene-infused wax. An interior detail is part of every package.</p>
-   <p class="todo rv" role="note">Placeholder: add when the business started, who does the work and what you specialise in. Waiting on details from Auto Finish.</p>
+   <!-- PLACEHOLDER (keep until the client supplies it): official About Auto Finish copy - history, team, specialities. Replace the .story block below. Do not invent details. -->
+   <div class="story rv" data-placeholder="about">
+    <span>Our story</span>
+    <p>The full Auto Finish story is on its way. Until then, see the latest work on <a href="https://www.instagram.com/autofinish.co/" target="_blank" rel="noopener">Instagram @autofinish.co</a>.</p>
+   </div>
   </div>
  </div>
 </section>
@@ -211,15 +229,18 @@ button,a,input,select,textarea{touch-action:manipulation}
 .services .head p{color:var(--mute);margin-top:18px;max-width:30em}
 .group{margin-top:48px;padding-top:20px;border-top:1px solid rgba(255,255,255,.22)}
 .group h3{font-size:16px;font-stretch:112%;color:var(--ti);margin-bottom:4px}
-.svc{display:grid;gap:10px;padding:24px 0;border-bottom:1px solid var(--line)}
-.svc h4{font-size:21px;line-height:1.2;font-stretch:118%}
+.svc{display:grid;gap:8px;padding:24px 0;border-bottom:1px solid var(--line)}
+.svc h4{font-size:20px;line-height:1.2;font-stretch:118%}
+.nw{white-space:nowrap}
 .svc p{color:var(--mute);font-size:15.5px}
 .svc .tag{display:inline-block;margin-top:10px;font-size:13px;color:var(--ti);border:1px solid rgba(196,200,206,.3);padding:3px 9px;border-radius:2px}
-.svc .enq{justify-self:start;min-height:44px;padding:0 16px;font-size:14.5px;margin-top:4px}
+.svc .enq{justify-self:start;display:inline-flex;align-items:center;gap:8px;min-height:44px;margin:-4px 0 -10px;font-size:15px;font-weight:500;text-decoration:none;color:var(--ink)}
+.svc .enq svg{width:18px;height:18px;transition:transform .3s var(--ease)}
+@media (hover:hover){.svc .enq:hover svg{transform:translateX(4px)}}
 .quote-note{margin-top:36px;color:var(--mute);font-size:15.5px}
 .quote-note a{color:var(--ink);display:inline-flex;align-items:center;min-height:44px}
 @media(min-width:960px){.services .head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px 56px;align-items:end}.services .head p{margin:0}}
-@media(min-width:720px){.svc{grid-template-columns:minmax(0,1fr) minmax(0,1.3fr) auto;gap:10px 32px;align-items:start;padding:28px 0}.svc .enq{margin:0}}
+@media(min-width:720px){.svc{grid-template-columns:minmax(0,1fr) minmax(0,1.3fr) auto;gap:10px 32px;align-items:start;padding:28px 0}.svc .enq{margin:-10px 0 0}}
 @media(min-width:960px){.group{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.6fr);gap:24px 56px;margin-top:72px;padding-top:28px}.group h3{font-size:19px}.svc:first-child{padding-top:0}.svc h4{font-size:23px}}
 </style>
 <section class="sec services" id="services" aria-labelledby="services-title">
@@ -236,7 +257,7 @@ button,a,input,select,textarea{touch-action:manipulation}
 <style>
 .why-grid{display:grid;margin-top:40px;border-top:1px solid var(--line)}
 .why-grid>div{padding:24px 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:auto 1fr;gap:4px 18px;align-items:baseline}
-.why-grid strong{grid-row:span 2;font-size:28px;font-weight:500;font-stretch:125%;line-height:1;min-width:4.2em}
+.why-grid strong{grid-row:span 2;font-size:26px;font-weight:500;font-stretch:125%;line-height:1;min-width:4.2em}
 .why-grid strong small{display:block;font-size:13px;color:var(--ti);font-stretch:100%;margin-top:6px}
 .why-grid h3{font-size:17px;font-stretch:110%}
 .why-grid p{color:var(--mute);font-size:15px}
@@ -312,6 +333,77 @@ button,a,input,select,textarea{touch-action:manipulation}
 </dialog>
 
 <style>
+.reviews .head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:20px 24px;margin-bottom:28px}
+.score{display:flex;align-items:center;gap:14px;text-decoration:none}
+.score strong{font-size:44px;font-weight:500;font-stretch:125%;line-height:1}
+.score>span{display:grid;gap:6px;font-size:14px;color:var(--mute)}
+.stars{display:flex;gap:3px;color:var(--ti)}
+.stars svg{width:16px;height:16px;fill:currentColor}
+.rev-track{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:var(--pad);padding:4px var(--pad) 8px;margin-inline:calc(var(--pad) * -1);scrollbar-width:none;overscroll-behavior-x:contain}
+.rev-track::-webkit-scrollbar{display:none}
+.rev-track:focus-visible{outline-offset:-2px}
+.rev{flex:0 0 min(84%,420px);scroll-snap-align:start;margin:0;display:flex;flex-direction:column;gap:20px;padding:26px 22px 22px;background:var(--bg2);border:1px solid var(--line);border-radius:2px}
+.rev blockquote{margin:0;font-size:17px;line-height:1.55;color:var(--ink)}
+.rev blockquote p+p{margin-top:6px}
+.rev .rt{font-weight:500;font-stretch:112%}
+.rev figcaption{margin-top:auto;padding-top:16px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:12px;font-size:15px}
+.rev figcaption b{font-weight:500}
+.rev figcaption span{color:var(--dim);font-size:13.5px}
+.rev-foot{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px;margin-top:20px}
+.rev-ctl{display:flex;gap:10px}
+.rev-ctl button{width:48px;height:48px;border-radius:50%;border:1px solid rgba(255,255,255,.25);background:transparent;color:var(--ink);cursor:pointer;display:grid;place-items:center;transition:opacity .3s,border-color .3s}
+.rev-ctl button:disabled{opacity:.3;cursor:default}
+.rev-ctl svg{width:18px;height:18px}
+.rev-foot a{display:inline-flex;align-items:center;min-height:44px;font-size:15px;color:var(--mute);text-decoration:underline;text-decoration-color:rgba(255,255,255,.3);text-underline-offset:6px}
+.rev-note{flex-basis:100%;font-size:13px;color:var(--dim)}
+@media(min-width:720px){.rev{flex-basis:calc(50% - 6px)}.reviews .head{margin-bottom:40px}.rev{padding:32px 28px 26px}.rev blockquote{font-size:18px}}
+@media(min-width:1100px){.rev{flex-basis:calc(33.333% - 8px)}}
+@media (hover:hover){.rev-ctl button:not(:disabled):hover{border-color:var(--ink)}.rev-foot a:hover,.score:hover span{color:var(--ink)}}
+</style>
+<section class="sec reviews" id="reviews" aria-labelledby="reviews-title">
+ <div class="wrap">
+  <div class="head">
+   <div><span class="label rv">Reviews</span><h2 id="reviews-title" class="rv">What customers say.</h2></div>
+   <a class="score rv" href="https://www.google.com/maps/place/Auto-Finish+Detailing/@-33.9162016,18.3891852,17z/data=!4m8!3m7!1s0x1dcc438a0b7583a9:0x651a908e9ab68abf!8m2!3d-33.9162016!4d18.3891852!9m1!1b1" target="_blank" rel="noopener" aria-label="Rated 5.0 out of 5 from 7 Google reviews, read them on Google">
+    <strong>5.0</strong><span><span class="stars"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg></span>7 reviews on Google</span>
+   </a>
+  </div>
+  <div class="rev-track" id="rev-track" tabindex="0" role="region" aria-label="Customer reviews, scroll sideways for more">
+   <figure class="rev rv">
+    <div class="stars" role="img" aria-label="5 out of 5 stars"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg></div>
+    <blockquote><p class="rt">Exceptional Service</p><p>Car felt brand new - bright , shiny &amp; amazing clean smell in the interior. These guys clearly know their work &amp; proud of it. Highly recommend Auto-Finish &amp; Detailing - you will not be disappointed! Would we go back…Most Definitely!!</p></blockquote>
+    <figcaption><b>Nazz E.</b><span>Google review</span></figcaption>
+   </figure>
+   <figure class="rev rv">
+    <div class="stars" role="img" aria-label="5 out of 5 stars"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg></div>
+    <blockquote><p>Excellent service! My dads car was cleaned beautifully, and the attention to detail was impressive. Friendly staff, great service and an overall wonderful experience. Highly recommend!</p></blockquote>
+    <figcaption><b>Caitlin J.</b><span>Google review</span></figcaption>
+   </figure>
+   <figure class="rev rv">
+    <div class="stars" role="img" aria-label="5 out of 5 stars"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg></div>
+    <blockquote><p>Went above and beyond my expectations of a car wash Excellent service!!</p></blockquote>
+    <figcaption><b>Alnita J.</b><span>Google review</span></figcaption>
+   </figure>
+   <figure class="rev rv">
+    <div class="stars" role="img" aria-label="5 out of 5 stars"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg></div>
+    <blockquote><p>Amazing service. 200% would recommend</p></blockquote>
+    <figcaption><b>Nasreen L.</b><span>Google review</span></figcaption>
+   </figure>
+   <figure class="rev rv">
+    <div class="stars" role="img" aria-label="5 out of 5 stars"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg></div>
+    <blockquote><p>Great service highly recommended 👌</p></blockquote>
+    <figcaption><b>Dylan A.</b><span>Google review</span></figcaption>
+   </figure>
+  </div>
+  <div class="rev-foot">
+   <div class="rev-ctl"><button type="button" id="rev-p" aria-label="Previous review"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="m15 5-7 7 7 7"/></svg></button><button type="button" id="rev-n" aria-label="Next review"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="m9 5 7 7-7 7"/></svg></button></div>
+   <a href="https://www.google.com/maps/place/Auto-Finish+Detailing/@-33.9162016,18.3891852,17z/data=!4m8!3m7!1s0x1dcc438a0b7583a9:0x651a908e9ab68abf!8m2!3d-33.9162016!4d18.3891852!9m1!1b1" target="_blank" rel="noopener">Read all reviews on Google</a>
+   <p class="rev-note">Reviews are quoted as written on our Google listing.</p>
+  </div>
+ </div>
+</section>
+
+<style>
 .book .wrap{display:grid;gap:40px}
 .book .intro p{color:var(--mute);margin-top:18px;max-width:28em}
 .direct{margin-top:28px;border-top:1px solid var(--line)}
@@ -371,7 +463,7 @@ form .btn{min-height:58px;margin-top:6px}
 .links{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:28px}
 .links .btn{min-height:50px;padding:0 14px;font-size:15px}
 .links .btn:first-child{grid-column:1/-1}
-.map{position:relative;min-height:320px;margin-inline:calc(var(--pad) * -1);background:var(--bg3);border-block:1px solid var(--line);overflow:hidden;display:grid;place-items:center}
+.map{position:relative;min-height:240px;margin-inline:calc(var(--pad) * -1);background:var(--bg3);border-block:1px solid var(--line);overflow:hidden;display:grid;place-items:center}
 .map svg.streets{position:absolute;inset:0;width:100%;height:100%;opacity:.5}
 .map .pin{position:relative;z-index:1;text-align:center;display:grid;justify-items:center;gap:16px;padding:24px}
 .map .dot{width:14px;height:14px;border-radius:50%;background:var(--ink);box-shadow:0 0 0 8px rgba(243,243,241,.12),0 0 0 20px rgba(243,243,241,.05)}
@@ -429,7 +521,7 @@ body.has-qbar .ft{padding-bottom:calc(110px + var(--sab))}
  <div class="wrap">
   <img src="assets/img/logo-white.svg" alt="Auto Finish Detailing" width="92" height="46" loading="lazy">
   <nav aria-label="Footer">
-   <a href="#services">Services</a><a href="#work">Our work</a><a href="#book">Book</a><a href="#visit">Visit</a>
+   <a href="#services">Services</a><a href="#work">Our work</a><a href="#reviews">Reviews</a><a href="#book">Book</a><a href="#visit">Visit</a>
    <a href="https://www.instagram.com/autofinish.co/" target="_blank" rel="noopener">Instagram</a>
    <a href="https://www.facebook.com/autofinishmobile/" target="_blank" rel="noopener">Facebook</a>
   </nav>
@@ -491,9 +583,9 @@ $('#svc-groups').innerHTML = groups.map(g => `
   <h3>${esc(g.title)}</h3>
   <div>${g.items.map(s => `
    <article class="svc">
-    <h4>${esc(s.name)}</h4>
+    <h4>${esc(s.name).replace(/(\S+-\S+)/g, '<span class="nw">$1</span>')}</h4>
     <div><p>${esc(s.text)}</p>${s.tag ? `<span class="tag">${esc(s.tag)}</span>` : ''}</div>
-    <a class="btn btn-line enq" href="#book-form" data-svc="${esc(s.name)}" aria-label="Enquire about ${esc(s.name)}">Enquire</a>
+    <a class="enq" href="#book-form" data-svc="${esc(s.name)}" aria-label="Enquire about ${esc(s.name)}">Enquire <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 12h14m-5-5 5 5-5 5"/></svg></a>
    </article>`).join('')}</div>
  </div>`).join('');
 
@@ -633,6 +725,15 @@ const eo = new IntersectionObserver(es => { es.forEach(en => en.isIntersecting ?
 eo.observe($('#book-form')); eo.observe($('#footer'));
 document.addEventListener('focusin', e => { if (e.target.matches('input,select,textarea')) { typing = true; updateBar(); } });
 document.addEventListener('focusout', e => { if (e.target.matches('input,select,textarea')) { typing = false; updateBar(); } });
+
+/* ---- reviews carousel ---- */
+const rt = $('#rev-track'), rp = $('#rev-p'), rn = $('#rev-n');
+const step = () => { const c = rt.querySelector('.rev'); return c ? c.getBoundingClientRect().width + 12 : rt.clientWidth; };
+const revState = () => { rp.disabled = rt.scrollLeft < 8; rn.disabled = rt.scrollLeft + rt.clientWidth > rt.scrollWidth - 8; };
+rp.addEventListener('click', () => rt.scrollBy({ left: -step(), behavior: 'smooth' }));
+rn.addEventListener('click', () => rt.scrollBy({ left: step(), behavior: 'smooth' }));
+rt.addEventListener('keydown', e => { if (e.key === 'ArrowLeft') { e.preventDefault(); rp.click(); } if (e.key === 'ArrowRight') { e.preventDefault(); rn.click(); } });
+rt.addEventListener('scroll', revState, { passive: true }); addEventListener('resize', revState); revState();
 
 /* ---- headlines: each line rises from behind a mask ---- */
 const heads = [...document.querySelectorAll('h1.rv, h2.rv')];
